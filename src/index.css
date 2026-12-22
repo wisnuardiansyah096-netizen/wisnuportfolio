@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette — Stitch Design Tokens */
+  --color-primary: #55644a;
+  --color-on-primary: #ffffff;
+  --color-muted-olive-luxury: #55644a;
+  --color-on-muted-olive-luxury: #ffffff;
+  --color-sage-olive-deep: #43503a;
+  --color-on-sage-olive-deep: #ffffff;
+  --color-mist-olive: #edf0ea;
+  --color-on-mist-olive: #1a1a1a;
+  --color-obsidian-charcoal: #242424;
+  --color-on-obsidian-charcoal: #ffffff;
+  --color-pure-alabaster: #ffffff;
+  --color-on-pure-alabaster: #1a1a1a;
+  --color-surface-muted: #f7f8f5;
+  --color-on-surface-muted: #1a1a1a;
+  --color-deep-ink: #1a1a1a;
+  --color-muted-slate: #5c6057;
+  --color-charcoal-muted: #b8bdb3;
+  --color-outline-subtle: #e1e4d9;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-title: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-state: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-pure-alabaster);
+    color: var(--color-deep-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Printable CV styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #cv-printable-area,
+  #cv-printable-area * {
+    visibility: visible;
+  }
+  #cv-printable-area {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    padding: 32px;
+    background: #ffffff;
+    color: #1a1a1a;
+    z-index: 9999;
+    overflow: visible;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio &amp; Project — Wisnu Ardiansyah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#55644A',
+        'on-primary': '#FFFFFF',
+        'muted-olive-luxury': '#55644A',
+        'on-muted-olive-luxury': '#FFFFFF',
+        'sage-olive-deep': '#43503A',
+        'on-sage-olive-deep': '#FFFFFF',
+        'mist-olive': '#EDF0EA',
+        'on-mist-olive': '#1A1A1A',
+        'obsidian-charcoal': '#242424',
+        'on-obsidian-charcoal': '#FFFFFF',
+        'pure-alabaster': '#FFFFFF',
+        'on-pure-alabaster': '#1A1A1A',
+        'surface-muted': '#F7F8F5',
+        'on-surface-muted': '#1A1A1A',
+        'deep-ink': '#1A1A1A',
+        'muted-slate': '#5C6057',
+        'charcoal-muted': '#B8BDB3',
+        'outline-subtle': '#E1E4D9',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pure-alabaster text-deep-ink font-body antialiased selection:bg-mist-olive selection:text-deep-ink">
+  <div class="min-h-[1024px] flex flex-col justify-between bg-pure-alabaster" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP NAVIGATION BAR (SHARED SHELL) -->
+    <header class="w-full bg-pure-alabaster border-b border-outline-subtle/60 shrink-0 z-30">
+      <nav aria-label="Navigasi utama" class="max-w-7xl mx-auto px-gutter-lg lg:px-section h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../home-desktop/HomeDesktop.html" class="font-label text-label-lg text-deep-ink hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="../portfolio/Portfolio.html" aria-current="page" class="font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Portfolio</span>
+          </a>
+        </div>
+
+        <a href="../home-desktop/HomeDesktop.html" class="font-headline text-title-lg tracking-widest uppercase text-primary hover:text-sage-olive-deep transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="title-lg">WISNU ARDIANSYAH</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../about/About.html" class="font-label text-label-lg text-deep-ink hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </a>
+          <a href="../contact/Contact.html" class="font-label text-label-lg text-deep-ink hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-section flex flex-col gap-section">
+      <section class="flex flex-col gap-gutter-sm">
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" data-design-text-token="label-sm" class="self-start px-3 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">
+          Selected Works
+        </span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-ink">Portfolio &amp; Project</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate max-w-prose">
+          Project web, PWA, e-commerce, dan analisis data yang dikerjain dengan fokus ke kecepatan akses dan alur user yang bersih.
+        </p>
+      </section>
+
+      <!-- Featured Projects -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">PWA · Fintech</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">install_mobile</span>
+            </header>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">BPR Sumber Uang Web Application (PWA)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Progressive Web App untuk cek produk perbankan dan ajukan pinjaman online secara praktis.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-subtle flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">React · PWA · API</span>
+            <a href="../contact/Contact.html" class="inline-flex items-center gap-1 text-primary hover:text-sage-olive-deep font-label text-label-lg">
+              <span data-design-text-token="label-lg">Diskusi</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">E-Commerce</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">shopping_bag</span>
+            </header>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Urban Store E-Commerce Web Platform</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Toko fashion bernuansa Gen Z dengan alur browsing dan belanja yang smooth.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-subtle flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Next.js · Tailwind</span>
+            <a href="../contact/Contact.html" class="inline-flex items-center gap-1 text-primary hover:text-sage-olive-deep font-label text-label-lg">
+              <span data-design-text-token="label-lg">Diskusi</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">Data Analysis</span>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">bar_chart</span>
+            </header>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">DQLab Fashion Sales Data Analysis</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Analisis data penjualan ritel fashion untuk menemukan tren dan insight bisnis yang actionable.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-subtle flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">MySQL · JSON</span>
+            <a href="../contact/Contact.html" class="inline-flex items-center gap-1 text-primary hover:text-sage-olive-deep font-label text-label-lg">
+              <span data-design-text-token="label-lg">Diskusi</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Experience Highlights -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Pengalaman Kerja</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">PT BPR Pundhi Arta Indonesia</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate whitespace-nowrap">Jul – Nov 2026</span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">IT Support</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Freelance Front-End Web Developer</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate whitespace-nowrap">Jan 2020 – Sekarang</span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Front-End Web Developer</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Dinas Ketahanan Pangan &amp; Pertanian Ngawi</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate whitespace-nowrap">Jan 2022 – Des 2025</span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Computer Operator</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">UD Hajar Firdhous</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate whitespace-nowrap">Jan 2020 – Des 2021</span>
+            </div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">IT Support</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- DARK FOOTER -->
+    <footer class="w-full bg-obsidian-charcoal text-on-obsidian-charcoal py-3.5 px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">React.js</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">Next.js</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">Tailwind CSS</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">JavaScript</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">PWA</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">IT Support &amp; Troubleshooting</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

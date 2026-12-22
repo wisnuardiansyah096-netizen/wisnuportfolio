@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisnu Ardiansyah — Front-End Web Developer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5ddd96c3edbac2c4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#55644A',
+        'on-primary': '#FFFFFF',
+        'muted-olive-luxury': '#55644A',
+        'on-muted-olive-luxury': '#FFFFFF',
+        'sage-olive-deep': '#43503A',
+        'on-sage-olive-deep': '#FFFFFF',
+        'mist-olive': '#EDF0EA',
+        'on-mist-olive': '#1A1A1A',
+        'obsidian-charcoal': '#242424',
+        'on-obsidian-charcoal': '#FFFFFF',
+        'pure-alabaster': '#FFFFFF',
+        'on-pure-alabaster': '#1A1A1A',
+        'surface-muted': '#F7F8F5',
+        'on-surface-muted': '#1A1A1A',
+        'deep-ink': '#1A1A1A',
+        'muted-slate': '#5C6057',
+        'charcoal-muted': '#B8BDB3',
+        'outline-subtle': '#E1E4D9',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pure-alabaster text-deep-ink font-body antialiased selection:bg-mist-olive selection:text-deep-ink">
+  <div id="app-shell" class="min-h-screen lg:h-[100dvh] lg:max-h-[100dvh] lg:overflow-hidden flex flex-col justify-between bg-pure-alabaster pb-16 lg:pb-0">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="w-full bg-pure-alabaster border-b border-outline-subtle/60 shrink-0 z-30">
+      <nav aria-label="Navigasi utama" class="max-w-7xl mx-auto px-gutter-md lg:px-section h-14 lg:h-16 flex items-center justify-center lg:justify-between gap-gutter-md">
+        <!-- Left Nav (Desktop) -->
+        <div class="hidden lg:flex items-center gap-gutter-lg">
+          <button type="button" onclick="switchView(&#39;home&#39;)" data-nav="home" class="nav-link font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </button>
+          <button type="button" onclick="switchView(&#39;portfolio&#39;)" data-nav="portfolio" class="nav-link font-label text-label-lg text-deep-ink hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Portfolio</span>
+          </button>
+        </div>
+
+        <!-- Center Brand Title -->
+        <button type="button" onclick="switchView(&#39;home&#39;)" class="font-headline text-title-lg tracking-widest uppercase text-primary hover:text-sage-olive-deep transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span data-design-text-token="title-lg">WISNU ARDIANSYAH</span>
+        </button>
+
+        <!-- Right Nav (Desktop) -->
+        <div class="hidden lg:flex items-center gap-gutter-lg">
+          <button type="button" onclick="switchView(&#39;about&#39;)" data-nav="about" class="nav-link font-label text-label-lg text-deep-ink hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">About</span>
+          </button>
+          <button type="button" onclick="switchView(&#39;contact&#39;)" data-nav="contact" class="nav-link font-label text-label-lg text-deep-ink hover:text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Contact</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: HOME (EXACT SINGLE-VIEWPORT FIT ON DESKTOP, RESPONSIVE ON MOBILE/TABLET) -->
+    <main id="view-home" class="flex-1 min-h-0 flex flex-col justify-between">
+      <!-- Desktop Center Stage Area (Strict 100dvh Zero-Scroll) -->
+      <div class="hidden lg:grid flex-1 min-h-0 max-w-7xl w-full mx-auto px-section grid-cols-12 items-stretch gap-gutter-md">
+
+        <!-- Left Column: Vertically Centered Intro & CTA -->
+        <div class="col-span-3 flex flex-col items-start justify-center gap-gutter-md self-center z-10">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate">Hi, saya</span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-deep-ink text-balance">
+              Wisnu Ardiansyah
+            </h1>
+          </div>
+
+          <!-- Primary CTA + Social Icons -->
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="switchView(&#39;contact&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-sm bg-primary text-on-primary hover:bg-sage-olive-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">HIRE ME</span>
+            </button>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-gutter-sm">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram Wisnu Ardiansyah" class="w-9 h-9 rounded-full border border-outline-subtle flex items-center justify-center text-deep-ink hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="https://github.com/wisnuardiansyah096-netizen" target="_blank" rel="noopener noreferrer" aria-label="GitHub Wisnu Ardiansyah" class="w-9 h-9 rounded-full border border-outline-subtle flex items-center justify-center text-deep-ink hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+              </a>
+              <a href="https://wa.me/6281254473841" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Wisnu Ardiansyah" class="w-9 h-9 rounded-full border border-outline-subtle flex items-center justify-center text-deep-ink hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/wisnu-ardiansyah-5bb591405" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Wisnu Ardiansyah" class="w-9 h-9 rounded-full border border-outline-subtle flex items-center justify-center text-deep-ink hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" onclick="openCvModal()" class="inline-flex items-center gap-1.5 font-label text-label-md text-muted-slate hover:text-primary underline underline-offset-4 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Download CV</span>
+          </button>
+        </div>
+
+        <!-- Center Column: Enlarged Line-Art Portrait Flush Above Footer -->
+        <div class="col-span-6 h-full min-h-0 flex items-end justify-center overflow-visible">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB1GPUrRGcvM_4amny5dLPDlG6vpHbA_T6S3Ml8rGURFwYPr2cVOVleayohcYRFmR3dctooQlVhfFbSJCt3Mr51PaF9RXQku-yh3W27XWVKVvmj12OZpJGlduGj399Et77iR_j1iltPgbXN5kHsI6LFhrjgygMogTWyc-mnZyEkdw0njLlTfjjFWelX0jTMEn0Nd8s1T0bZ1kF52Eu1GwVryeGmtlXi0pNbYtJTwgibb5QYFx1KUKGryQH" alt="Ilustrasi potret line-art Wisnu Ardiansyah dengan aksen rambut Muted Olive" class="h-full max-h-full lg:h-[82dvh] w-auto max-w-none object-contain object-bottom mix-blend-multiply select-none pointer-events-none" data-stitch-original-src="c49de82aa0392d1e===../../uploads/minimal-olive-haired-portrait-bffe9e.png">
+        </div>
+
+        <!-- Right Column: Vertically Centered Role Statement -->
+        <div class="col-span-3 flex flex-col items-end justify-center gap-gutter-xs self-center text-right z-10">
+          <span data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate">Front-End &amp; IT</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink text-balance">
+            Front-End Web Developer
+          </h2>
+        </div>
+
+      </div>
+
+      <!-- Mobile & Tablet Responsive Hero (Matches Reference Image) -->
+      <div class="flex lg:hidden flex-1 flex-col justify-between">
+        <div class="flex-1 bg-pure-alabaster flex items-end justify-center px-gutter-sm pt-gutter-sm overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDB1GPUrRGcvM_4amny5dLPDlG6vpHbA_T6S3Ml8rGURFwYPr2cVOVleayohcYRFmR3dctooQlVhfFbSJCt3Mr51PaF9RXQku-yh3W27XWVKVvmj12OZpJGlduGj399Et77iR_j1iltPgbXN5kHsI6LFhrjgygMogTWyc-mnZyEkdw0njLlTfjjFWelX0jTMEn0Nd8s1T0bZ1kF52Eu1GwVryeGmtlXi0pNbYtJTwgibb5QYFx1KUKGryQH" alt="Ilustrasi potret line-art Wisnu Ardiansyah dengan aksen rambut Muted Olive" class="w-[125%] sm:w-auto max-w-none h-72 sm:h-96 object-contain object-bottom mix-blend-multiply select-none pointer-events-none" data-stitch-original-src="c49de82aa0392d1e===../../uploads/minimal-olive-haired-portrait-bffe9e.png">
+        </div>
+        <section class="w-full bg-obsidian-charcoal text-on-obsidian-charcoal px-gutter-lg py-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-charcoal-muted">Hi, saya</span>
+          <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-obsidian-charcoal">
+            Wisnu Ardiansyah
+          </p>
+          <div class="w-48 border-t border-charcoal-muted/30 my-gutter-xs"></div>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-obsidian-charcoal">
+            Front-End Web Developer
+          </p>
+          <div class="pt-gutter-sm flex flex-col items-center gap-gutter-sm">
+            <button type="button" onclick="switchView(&#39;contact&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded-sm bg-primary text-on-primary hover:bg-sage-olive-deep transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">HIRE ME</span>
+            </button>
+            <button type="button" onclick="openCvModal()" class="font-label text-label-md text-charcoal-muted hover:text-on-obsidian-charcoal underline underline-offset-4">
+              <span data-design-text-token="label-md">Download CV</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Dark Footer Bar: Tech Stack (Desktop) -->
+      <footer class="hidden lg:block w-full bg-obsidian-charcoal text-on-obsidian-charcoal shrink-0 py-3 px-gutter-lg">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-gutter-lg gap-y-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">React.js</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">Next.js</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">Tailwind CSS</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">Bootstrap</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">JavaScript</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">MySQL</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">JSON</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">REST API</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">Git</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">PWA</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">AI-Assisted Web Development</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-charcoal-muted">IT Support &amp; Troubleshooting</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- VIEW 2: ABOUT (HIDDEN UNTIL CLICKED) -->
+    <main id="view-about" class="hidden flex-1 overflow-y-auto bg-pure-alabaster">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-section flex flex-col gap-section">
+        <section class="flex flex-col gap-gutter-md">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" data-design-text-token="label-sm" class="self-start px-3 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">
+            Tentang Wisnu
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink text-balance">
+            Ngebangun web sejak 2020 — dari front-end modern sampai troubleshooting IT.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate max-w-prose text-pretty">
+            Saya Wisnu Ardiansyah. Sejak 2020 saya aktif ngerjain berbagai project web front-end yang cepat, responsif, dan enak dipakai—sambil tetap turun langsung menangani operasional sistem, jaringan, dan troubleshooting IT di lapangan. Buat saya, website yang bagus bukan cuma soal tampilan rapi, tapi juga harus stabil dan beneran ngebantu user.
+          </p>
+        </section>
+
+        <!-- Achievement Highlight -->
+        <section class="p-gutter-lg rounded-lg bg-mist-olive text-on-mist-olive flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Pencapaian</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-ink">Top 3 Nominee for Best Computer Operator in Kabupaten Ngawi (2023)</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Diakui atas akurasi pengelolaan data, kecepatan kerja, dan keandalan operasional sistem instansi.</p>
+          </div>
+          <span class="material-symbols-outlined text-headline-lg text-primary shrink-0" aria-hidden="true">workspace_premium</span>
+        </section>
+
+        <!-- Education -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Pendidikan</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">2026 – Sekarang</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-ink">Universitas Terbuka</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">S1 Sistem Informasi (Bachelor of Information Systems)</p>
+            </article>
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">2017 – 2020</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-ink">Politeknik Negeri Samarinda</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">D-III Teknik Informatika (Associate Degree in Informatics Engineering)</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Pengalaman Kerja</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">PT BPR Pundhi Arta Indonesia</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Jul – Nov 2026</span>
+              </div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">IT Support</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Menjaga stabilitas operasional IT perbankan, jaringan, serta troubleshooting hardware dan software harian.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Freelance Web Developer</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Jan 2020 – Sekarang</span>
+              </div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Front-End Web Developer</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Merancang dan membangun web modern, e-commerce, dan Progressive Web App (PWA) yang responsif dan siap pakai.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Dinas Ketahanan Pangan &amp; Pertanian Ngawi</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Jan 2022 – Des 2025</span>
+              </div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Computer Operator</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Mengelola sistem data operasional, pelaporan digital, dan dukungan teknis perangkat kerja instansi.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">UD Hajar Firdhous</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Jan 2020 – Des 2021</span>
+              </div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-primary">IT Support</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Maintenance perangkat komputer, jaringan toko, serta penanganan kendala teknis operasional harian.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW 3: PORTFOLIO & PROJECT (HIDDEN UNTIL CLICKED) -->
+    <main id="view-portfolio" class="hidden flex-1 overflow-y-auto bg-pure-alabaster">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-section flex flex-col gap-section">
+        <section class="flex flex-col gap-gutter-sm">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" data-design-text-token="label-sm" class="self-start px-3 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">
+            Selected Works
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink">Portfolio &amp; Project</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate max-w-prose">
+            Kumpulan project web, PWA, e-commerce, dan analisis data yang dikerjain dengan fokus ke kecepatan dan pengalaman pengguna.
+          </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Project 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">PWA · Fintech</span>
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">install_mobile</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-ink">BPR Sumber Uang Web Application (PWA)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Progressive Web App untuk cek produk perbankan dan ajukan pinjaman online secara praktis.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-subtle flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">React · PWA</span>
+              <button type="button" onclick="openProjectDetail(&#39;bpr&#39;)" class="inline-flex items-center gap-1 text-primary hover:text-sage-olive-deep font-label text-label-lg">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">E-Commerce</span>
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">shopping_bag</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-ink">Urban Store E-Commerce Web Platform</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Toko fashion bernuansa Gen Z dengan alur browsing dan belanja yang smooth.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-subtle flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">Next.js · Tailwind</span>
+              <button type="button" onclick="openProjectDetail(&#39;urban&#39;)" class="inline-flex items-center gap-1 text-primary hover:text-sage-olive-deep font-label text-label-lg">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">Data Analysis</span>
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">bar_chart</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-deep-ink">DQLab Fashion Sales Data Analysis</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate">Analisis data penjualan ritel fashion untuk menemukan tren dan insight bisnis yang actionable.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-subtle flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-slate">MySQL · JSON</span>
+              <button type="button" onclick="openProjectDetail(&#39;dqlab&#39;)" class="inline-flex items-center gap-1 text-primary hover:text-sage-olive-deep font-label text-label-lg">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- VIEW 4: CONTACT (HIDDEN UNTIL CLICKED) -->
+    <main id="view-contact" class="hidden flex-1 overflow-y-auto bg-pure-alabaster">
+      <div class="max-w-5xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-section">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" data-design-text-token="label-sm" class="self-start px-3 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm">
+              Let&#39;s Collaborate
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink text-balance">
+              Punya project web atau butuh Front-End Dev? Gas ngobrol.
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-slate text-pretty">
+              Terbuka untuk kolaborasi project web, posisi Front-End Web Developer, maupun IT Support. Pilih channel yang paling nyaman buat kamu.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="mailto:wisnuardiansyah096@gmail.com" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg border border-outline-subtle bg-surface-muted hover:border-primary hover:bg-mist-olive transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-muted-slate">Email</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-deep-ink">wisnuardiansyah096@gmail.com</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">north_east</span>
+            </a>
+
+            <a href="https://wa.me/6281254473841" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg border border-outline-subtle bg-surface-muted hover:border-primary hover:bg-mist-olive transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-muted-slate">WhatsApp</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-deep-ink">081254473841</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">north_east</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/wisnu-ardiansyah-5bb591405" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg border border-outline-subtle bg-surface-muted hover:border-primary hover:bg-mist-olive transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-muted-slate">LinkedIn</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-deep-ink">linkedin.com/in/wisnu-ardiansyah-5bb591405</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">north_east</span>
+            </a>
+
+            <a href="https://github.com/wisnuardiansyah096-netizen" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="p-gutter-md rounded-lg border border-outline-subtle bg-surface-muted hover:border-primary hover:bg-mist-olive transition-colors duration-state-change ease-state-change flex items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-muted-slate">GitHub</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-deep-ink">github.com/wisnuardiansyah096-netizen</p>
+              </div>
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </div>
+
+        <form onsubmit="handleContactSubmit(event)" class="lg:col-span-7 p-gutter-xl rounded-lg border border-outline-subtle bg-pure-alabaster flex flex-col gap-gutter-md self-start">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Kirim Pesan Singkat</h2>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-ink">Nama Lengkap</span>
+            <input required type="text" placeholder="Nama kamu atau perusahaan" class="w-full px-gutter-md py-2.5 rounded-sm border border-outline-subtle bg-pure-alabaster text-deep-ink placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-ink">Email</span>
+            <input required type="email" placeholder="kamu@email.com" class="w-full px-gutter-md py-2.5 rounded-sm border border-outline-subtle bg-pure-alabaster text-deep-ink placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-ink">Pesan</span>
+            <textarea required rows="4" placeholder="Ceritain singkat kebutuhan web, kolaborasi, atau posisi yang dibuka..." class="w-full px-gutter-md py-2.5 rounded-sm border border-outline-subtle bg-pure-alabaster text-deep-ink placeholder:text-muted-slate focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md"></textarea>
+          </label>
+
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-sm bg-primary text-on-primary hover:bg-sage-olive-deep transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Kirim Pesan</span>
+            </button>
+            <span id="contact-feedback" data-design-text-token="body-md" class="hidden font-body text-body-md text-primary">Pesan siap! Wisnu bakal segera merespons.</span>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- PROJECT DETAIL / CV MODAL -->
+    <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-obsidian-charcoal/60 flex items-center justify-center p-gutter-lg">
+      <div class="bg-pure-alabaster border border-outline-subtle rounded-lg max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <span id="modal-tag" data-design-text-token="label-sm" class="inline-block px-2.5 py-1 rounded-full bg-mist-olive text-on-mist-olive font-label text-label-sm mb-2">Project Detail</span>
+            <h3 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Detail</h3>
+          </div>
+          <button type="button" onclick="closeModal()" aria-label="Tutup dialog" class="w-8 h-8 rounded-full border border-outline-subtle flex items-center justify-center text-deep-ink hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="modal-body" data-design-text-token="body-md" class="font-body text-body-md text-muted-slate"></p>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-subtle">
+          <button type="button" onclick="closeModal()" class="px-gutter-md py-2 rounded-sm border border-outline-subtle text-deep-ink hover:bg-mist-olive font-label text-label-lg">
+            <span data-design-text-token="label-lg">Tutup</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STICKY MOBILE/TABLET BOTTOM NAVIGATION BAR -->
+    <nav aria-label="Navigasi mobile" class="lg:hidden fixed bottom-0 inset-x-0 h-16 bg-pure-alabaster border-t border-outline-subtle z-40 px-gutter-lg flex items-center justify-around">
+      <button type="button" onclick="switchView(&#39;home&#39;)" data-mnav="home" aria-label="Home" class="m-nav-btn flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </button>
+      <button type="button" onclick="switchView(&#39;portfolio&#39;)" data-mnav="portfolio" aria-label="Portfolio" class="m-nav-btn flex flex-col items-center justify-center gap-0.5 text-muted-slate">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">terminal</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Portfolio</span>
+      </button>
+      <button type="button" onclick="switchView(&#39;about&#39;)" data-mnav="about" aria-label="About" class="m-nav-btn flex flex-col items-center justify-center gap-0.5 text-muted-slate">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">badge</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">About</span>
+      </button>
+      <button type="button" onclick="switchView(&#39;contact&#39;)" data-mnav="contact" aria-label="Contact" class="m-nav-btn flex flex-col items-center justify-center gap-0.5 text-muted-slate">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Contact</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    const views = ['home', 'about', 'portfolio', 'contact'];
+    function switchView(target) {
+      const shell = document.getElementById('app-shell');
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== target);
+      });
+      if (target === 'home') {
+        shell.classList.add('lg:h-[100dvh]', 'lg:max-h-[100dvh]', 'lg:overflow-hidden');
+      } else {
+        shell.classList.remove('lg:h-[100dvh]', 'lg:max-h-[100dvh]', 'lg:overflow-hidden');
+      }
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === target;
+        btn.classList.toggle('text-primary', active);
+        btn.classList.toggle('text-deep-ink', !active);
+      });
+      document.querySelectorAll('.m-nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-mnav') === target;
+        btn.classList.toggle('text-primary', active);
+        btn.classList.toggle('text-muted-slate', !active);
+      });
+    }
+
+    const projectDetails = {
+      bpr: {
+        tag: 'PWA · Fintech',
+        title: 'BPR Sumber Uang Web Application (PWA)',
+        body: 'Progressive Web App yang dirancang agar nasabah bisa cek produk tabungan, deposito, dan ajukan pinjaman online dengan cepat langsung dari browser maupun install ke home screen.'
+      },
+      urban: {
+        tag: 'E-Commerce · Gen Z',
+        title: 'Urban Store E-Commerce Web Platform',
+        body: 'Platform belanja fashion bernuansa Gen Z dengan navigasi katalog yang responsif, filter produk cepat, dan alur checkout yang ringkas.'
+      },
+      dqlab: {
+        tag: 'Data Analysis · Retail',
+        title: 'DQLab Fashion Sales Data Analysis',
+        body: 'Eksplorasi dan analisis data penjualan ritel fashion untuk memetakan produk terlaris, pola musiman, dan rekomendasi bisnis yang actionable.'
+      }
+    };
+
+    function openProjectDetail(key) {
+      const d = projectDetails[key];
+      if (!d) return;
+      document.getElementById('modal-tag').textContent = d.tag;
+      document.getElementById('modal-title').textContent = d.title;
+      document.getElementById('modal-body').textContent = d.body;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function openCvModal() {
+      document.getElementById('modal-tag').textContent = 'Curriculum Vitae';
+      document.getElementById('modal-title').textContent = 'CV — Wisnu Ardiansyah';
+      document.getElementById('modal-body').textContent = 'Ringkasan CV lengkap mencakup pengalaman di PT BPR Pundhi Arta Indonesia, Freelance Front-End Web Developer (2020–sekarang), Dinas Ketahanan Pangan & Pertanian Ngawi, serta pendidikan S1 Sistem Informasi UT & D-III Teknik Informatika Polnes.';
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-feedback').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
